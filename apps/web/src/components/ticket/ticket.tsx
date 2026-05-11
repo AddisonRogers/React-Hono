@@ -6,6 +6,7 @@ import {
   CardHeader,
   CardTitle,
 } from '@/components/ui/card';
+import { Shimmer } from '@shimmer-from-structure/react';
 
 export type User = {
   name: string;
@@ -13,6 +14,7 @@ export type User = {
 };
 
 export type TicketProps = {
+  IsLoading: boolean;
   Title: string;
   Category: string;
   Status: string;
@@ -29,6 +31,7 @@ export type TicketProps = {
 
 export function Ticket(props: TicketProps) {
   const {
+    IsLoading,
     Title,
     Category,
     Status,
@@ -44,13 +47,16 @@ export function Ticket(props: TicketProps) {
   } = props;
 
   return (
+    <div className="pt-5 px-5 w-3/4">
     <Card>
       <CardHeader>
-        <CardTitle data-testid="ticket-title">{Title}</CardTitle>
-        <CardDescription data-testid="ticket-description">{Description}</CardDescription>
+        <CardTitle loading={false} data-testid="ticket-title">wassup</CardTitle>
+        <CardDescription loading={false} data-testid="ticket-description">yahoo</CardDescription>
       </CardHeader>
-      <CardContent data-testid="ticket-content">Content here</CardContent>
-      <CardFooter data-testid="ticket-footer">Footer</CardFooter>
+      <CardContent loading={true} data-testid="ticket-content">Content here</CardContent>
+      <CardFooter loading={true} data-testid="ticket-footer">Footer</CardFooter>
     </Card>
+    </div>
+
   );
 }

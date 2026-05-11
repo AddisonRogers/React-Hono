@@ -1,6 +1,7 @@
 import * as React from "react"
 
 import { cn } from "@/lib/utils"
+import {Shimmer} from "@shimmer-from-structure/react";
 
 function Card({
   className,
@@ -20,8 +21,9 @@ function Card({
   )
 }
 
-function CardHeader({ className, ...props }: React.ComponentProps<"div">) {
+function CardHeader({ className, loading = false, ...props }: React.ComponentProps<"div"> & { loading?: boolean }) {
   return (
+    <Shimmer loading={loading}>
     <div
       data-slot="card-header"
       className={cn(
@@ -30,11 +32,13 @@ function CardHeader({ className, ...props }: React.ComponentProps<"div">) {
       )}
       {...props}
     />
+    </Shimmer>
   )
 }
 
-function CardTitle({ className, ...props }: React.ComponentProps<"div">) {
+function CardTitle({ className, loading = false, ...props }: React.ComponentProps<"div"> & { loading?: boolean }) {
   return (
+    <Shimmer loading={loading}>
     <div
       data-slot="card-title"
       className={cn(
@@ -43,21 +47,25 @@ function CardTitle({ className, ...props }: React.ComponentProps<"div">) {
       )}
       {...props}
     />
+    </Shimmer>
   )
 }
 
-function CardDescription({ className, ...props }: React.ComponentProps<"div">) {
+function CardDescription({ className, loading = false, ...props }: React.ComponentProps<"div"> & { loading?: boolean }) {
   return (
+    <Shimmer loading={loading}>
     <div
       data-slot="card-description"
       className={cn("text-sm text-muted-foreground", className)}
       {...props}
     />
+    </Shimmer>
   )
 }
 
-function CardAction({ className, ...props }: React.ComponentProps<"div">) {
+function CardAction({ className, loading = false, ...props }: React.ComponentProps<"div"> & { loading?: boolean }) {
   return (
+    <Shimmer loading={loading}>
     <div
       data-slot="card-action"
       className={cn(
@@ -66,29 +74,36 @@ function CardAction({ className, ...props }: React.ComponentProps<"div">) {
       )}
       {...props}
     />
+    </Shimmer>
   )
 }
 
-function CardContent({ className, ...props }: React.ComponentProps<"div">) {
+function CardContent({ className, loading = false, ...props }: React.ComponentProps<"div"> & { loading?: boolean }) {
   return (
+    <div className={cn("px-4 group-data-[size=sm]/card:px-3", className)}>
+    <Shimmer loading={loading}>
     <div
       data-slot="card-content"
-      className={cn("px-4 group-data-[size=sm]/card:px-3", className)}
       {...props}
     />
+    </Shimmer>
+    </div>
   )
 }
 
-function CardFooter({ className, ...props }: React.ComponentProps<"div">) {
+function CardFooter({ className, loading = false, ...props }: React.ComponentProps<"div"> & { loading?: boolean }) {
   return (
+    <div className={cn(
+      "rounded-b-xl border-t bg-muted/50 p-4 group-data-[size=sm]/card:p-3",
+      className
+    )}>
+    <Shimmer loading={loading}>
     <div
       data-slot="card-footer"
-      className={cn(
-        "flex items-center rounded-b-xl border-t bg-muted/50 p-4 group-data-[size=sm]/card:p-3",
-        className
-      )}
       {...props}
     />
+    </Shimmer>
+    </div>
   )
 }
 
