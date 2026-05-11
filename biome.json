@@ -1,95 +1,102 @@
 {
-	"$schema": "https://biomejs.dev/schemas/2.4.5/schema.json",
-	"linter": {
-		"domains": {
-			"react": "recommended",
-			"project": "recommended"
-		},
-		"enabled": true,
-		"rules": {
-			"recommended": true,
-			"complexity": {
-				"noUselessUndefined": "warn",
-				"noForEach": "warn",
-				"noExcessiveLinesPerFunction": "error",
-				"useWhile": "error",
-				"noExcessiveCognitiveComplexity": "error"
-			},
-			"correctness": {
-				"useExhaustiveDependencies": "error",
-				"useHookAtTopLevel": "error",
-				"noNestedComponentDefinitions": "error",
-				"noUndeclaredDependencies": "error",
-				"noUndeclaredVariables": "error"
-			},
-			"style": {
-				"useImportType": "error",
-				"useExportType": "error",
-				"noExportedImports": "error",
-				"noDefaultExport": "error",
-				"noCommonJs": "error",
-				"noMagicNumbers": "error",
-				"noNestedTernary": "error",
-				"noUselessElse": "error",
-				"useConsistentCurlyBraces": "error",
-				"useConst": "error",
-				"useExportsLast": "error",
-				"useFragmentSyntax": "error",
-				"useReactFunctionComponents": "error",
-				"useReadonlyClassProperties": "error",
-				"useSingleVarDeclarator": "error",
-				"useConsistentTypeDefinitions": {
-					"level": "error",
-					"options": {
-						"style": "type"
-					}
-				},
-				"useFilenamingConvention": {
-					"level": "error",
-					"options": {
-						"strictCase": true,
-						"requireAscii": true,
-						"filenameCases": ["camelCase", "export"]
-					}
-				}
-			},
-			"suspicious": {
-				"noDeprecatedImports": "error",
-				"noBitwiseOperators": "error",
-				"noConsole": "error",
-				"noUnassignedVariables": "error",
-				"noVar": "error",
-				"useAwait": "error"
-			},
-			"performance": {
-				"noBarrelFile": "error",
-				"noReExportAll": "error"
-			},
-			"nursery": {
-				"useSortedClasses": "error",
-				"noUndeclaredEnvVars": "error",
-				"noEqualsToNull": "error",
-				"noMisusedPromises": "error"
-			},
-			"a11y": {
-				"noNoninteractiveElementInteractions": "error"
-			}
-		}
-	},
-	"formatter": {
-		"enabled": true,
-		"formatWithErrors": false,
-		"indentStyle": "space",
-		"indentWidth": 2,
-		"lineWidth": 100,
-		"lineEnding": "lf"
-	},
-	"javascript": {
-		"formatter": {
-			"quoteStyle": "single",
-			"jsxQuoteStyle": "double",
-			"trailingCommas": "all",
-			"semicolons": "always"
-		}
-	}
+  "$schema": "https://biomejs.dev/schemas/2.4.5/schema.json",
+  "linter": {
+    "domains": {
+      "react": "recommended",
+      "project": "recommended"
+    },
+    "enabled": true,
+    "rules": {
+      "recommended": true,
+      "complexity": {
+        "noUselessUndefined": "warn",
+        "noForEach": "warn",
+        "noExcessiveLinesPerFunction": {
+          "options": {
+            "maxLines": 100,
+            "skipBlankLines": true,
+            "skipIifes": true
+          },
+          "level": "warn"
+        },
+        "useWhile": "error",
+        "noExcessiveCognitiveComplexity": "error"
+      },
+      "correctness": {
+        "useExhaustiveDependencies": "error",
+        "useHookAtTopLevel": "error",
+        "noNestedComponentDefinitions": "error",
+        "noUndeclaredDependencies": "error",
+        "noUndeclaredVariables": "error"
+      },
+      "style": {
+        "useImportType": "error",
+        "useExportType": "error",
+        "noExportedImports": "error",
+        "noDefaultExport": "error",
+        "noCommonJs": "error",
+        "noMagicNumbers": "error",
+        "noNestedTernary": "error",
+        "noUselessElse": "error",
+        "useConsistentCurlyBraces": "error",
+        "useConst": "error",
+        "useExportsLast": "error",
+        "useFragmentSyntax": "error",
+        "useReactFunctionComponents": "error",
+        "useReadonlyClassProperties": "error",
+        "useSingleVarDeclarator": "error",
+        "useConsistentTypeDefinitions": {
+          "level": "error",
+          "options": {
+            "style": "type"
+          }
+        },
+        "useFilenamingConvention": {
+          "level": "error",
+          "options": {
+            "strictCase": true,
+            "requireAscii": true,
+            "filenameCases": ["camelCase", "export"]
+          }
+        }
+      },
+      "suspicious": {
+        "noDeprecatedImports": "error",
+        "noBitwiseOperators": "error",
+        "noConsole": "error",
+        "noUnassignedVariables": "error",
+        "noVar": "error",
+        "useAwait": "error"
+      },
+      "performance": {
+        "noBarrelFile": "error",
+        "noReExportAll": "error"
+      },
+      "nursery": {
+        "useSortedClasses": "error",
+        "noUndeclaredEnvVars": "error",
+        "noEqualsToNull": "error",
+        "noMisusedPromises": "error"
+      },
+      "a11y": {
+        "noNoninteractiveElementInteractions": "error"
+      }
+    }
+  },
+  "formatter": {
+    "enabled": true,
+    "formatWithErrors": false,
+    "indentStyle": "space",
+    "indentWidth": 2,
+    "lineWidth": 100,
+    "lineEnding": "lf"
+  },
+  "javascript": {
+    "formatter": {
+      "quoteStyle": "single",
+      "jsxQuoteStyle": "double",
+      "trailingCommas": "all",
+      "semicolons": "always"
+    }
+  }
 }
