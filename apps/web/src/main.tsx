@@ -1,15 +1,30 @@
-import { StrictMode } from 'react';
+/** biome-ignore-all lint/style/useConsistentTypeDefinitions: <explanation> */
 import { createRoot } from 'react-dom/client';
 
 import './index.css';
-import { ThemeProvider } from '@/components/theme-provider.tsx';
-import { App } from './App.tsx';
+import { createRouter, RouterProvider } from '@tanstack/react-router';
+import { StrictMode } from 'react';
+// @ts-expect-error
+import { routeTree } from './routeTree.gen';
 
-// biome-ignore lint/style/noNonNullAssertion: Main.tsx always has a root element
-createRoot(document.getElementById('root')!).render(
-  <StrictMode>
-    <ThemeProvider>
-      <App />
-    </ThemeProvider>
-  </StrictMode>,
-);
+const router = createRouter({
+  routeTree,
+  defaultPreload: 'intent',
+  scrollRestoration: true,
+});
+
+declare module '@tanstack/react-router' {
+  interface Register {
+    router: typeof router;
+  }
+}
+
+const rootElement = document.getElementById('root')!;
+if (!rootElement.innerHTML) {
+  const root = createRoot(rootElement);
+  root.render(
+    <StrictMode>
+      <RouterProvider router={router} />
+    </StrictMode>,
+  );
+}
